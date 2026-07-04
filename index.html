@@ -7821,7 +7821,8 @@ sections: [
 ]
 }
 };
-
+console.log(DB.curriculum);
+console.log(DB.curriculum["physics-12-bridge-3"]);
 let state = { term: null, stream: null, program: null, grade: null, subject: null, unit: null, lesson: null };
 function getCurriculumKey() {
 if (!state.subject || !state.grade || !state.term) return null;
