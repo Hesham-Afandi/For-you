@@ -7332,9 +7332,6 @@ renderUnits();
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function selectUnit(unitId, noHistory) {
-  console.log("Generated Key:", key);
-console.log("Exists?", key in DB.curriculum);
-console.log(DB.curriculum[key]);
 const key = getCurriculumKey();
 const curriculum = DB.curriculum[key];
 if (!curriculum) return;
