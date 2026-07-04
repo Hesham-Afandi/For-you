@@ -6346,16 +6346,14 @@ function selectTerm(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ⬇️ أضف الدالة هنا ⬇️
 function selectStream(id) {
-  state.stream = DB.streams.find(s => s.id === id);
-  state.program = null; state.grade = null; state.subject = null;
-  state.unit = null; state.lesson = null;
-  updateBreadcrumbs();
-  if (state.stream.id === 'advanced') { renderPrograms(); } else { renderGrades(); }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+    state.stream = DB.streams.find(s => s.id === id);
+    state.program = null; state.grade = null; state.subject = null;
+    state.unit = null; state.lesson = null;
+    updateBreadcrumbs();
+    if (state.stream.id === 'advanced') { renderPrograms(); } else { renderGrades(); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 function selectProgram(id) {
   state.program = DB.programs.find(p => p.id === id);
   state.grade = null; state.subject = null;
