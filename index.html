@@ -6313,9 +6313,7 @@ sections: [
 ]
 }
 };
-
 let state = { term: null, stream: null, program: null, grade: null, subject: null, unit: null, lesson: null };
-
 function getCurriculumKey() {
 if (!state.subject || !state.grade || !state.term) return null;
 if (!state.stream) return null;
@@ -6345,15 +6343,6 @@ state.stream = null; state.program = null; state.grade = null; state.subject = n
 state.unit = null; state.lesson = null;
 updateBreadcrumbs();
 renderStreams();
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function selectStream(id) {
-state.stream = DB.streams.find(s => s.id === id);
-state.program = null; state.grade = null; state.subject = null;
-state.unit = null; state.lesson = null;
-updateBreadcrumbs();
-if (state.stream.id === 'advanced') { renderPrograms(); } else { renderGrades(); }
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -6770,5 +6759,4 @@ console.log('🎉 تم تثبيت التطبيق بنجاح');
 });
 </script>
 </body>
-</html></content>
-</writeToFile>
+</html>
