@@ -7821,8 +7821,6 @@ sections: [
 ]
 }
 };
-console.log(DB.curriculum);
-console.log(DB.curriculum["physics-12-bridge-3"]);
 let state = { term: null, stream: null, program: null, grade: null, subject: null, unit: null, lesson: null };
 function getCurriculumKey() {
 if (!state.subject || !state.grade || !state.term) return null;
@@ -7890,6 +7888,9 @@ renderUnits();
 window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function selectUnit(unitId, noHistory) {
+  console.log("Generated Key:", key);
+console.log("Exists?", key in DB.curriculum);
+console.log(DB.curriculum[key]);
 const key = getCurriculumKey();
 const curriculum = DB.curriculum[key];
 if (!curriculum) return;
