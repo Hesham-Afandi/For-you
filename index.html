@@ -8179,12 +8179,17 @@ ${isFav ? '❤️' : '🤍'}
 `;
 }
 function toggleFavoriteFromList(key, title, icon, unitName) {
-    FavoritesManager.toggle(key, { 
-        key: key,  // أضف هذا السطر
-        title: title, 
-        icon: icon, 
-        unitName: unitName 
-    });
+    const info = { key, title, icon, unitName, addedAt: Date.now() };
+    const idx = FavoritesManager.data.findIndex(f => f.key === key);
+    if (idx > -1) {
+        FavoritesManager.data.splice(idx, 1);
+        showToast('❌ تم الإزالة من المفضلة');
+    } else {
+        FavoritesManager.data.push(info);
+        showToast('❤️ تم الإضافة للمفضلة');
+    }
+    FavoritesManager.save();
+    ProgressManager.updateUI();
     renderLessons();
 }
 function renderLessonDetails() {
