@@ -54,9 +54,6 @@ table.comparison th { background: #f3f4f6; font-weight: bold; }
 .en-content table.comparison th, .en-content table.comparison td { text-align: left; }
 mark { background-color: #fbbf24; color: #000; padding: 0 2px; border-radius: 2px; }
 .dark mark { background-color: #d97706; color: #fff; }
-/* ═══════════════════════════════════════════════════ */
-/* LOADER STYLES */
-/* ═══════════════════════════════════════════════════ */
 #page-loader {
 position: fixed;
 top: 0;
@@ -188,9 +185,6 @@ transition: opacity 0.8s ease;
 #main-content.visible {
 opacity: 1;
 }
-/* ═══════════════════════════════════════════════════ */
-/* NEW HOME PAGE STYLES */
-/* ═══════════════════════════════════════════════════ */
 .animated-bg {
 background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
 background-size: 400% 400%;
@@ -219,9 +213,6 @@ transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 transform: translateY(-10px) scale(1.02);
 box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
-/* ═══════════════════════════════════════════════════ */
-/* NEW FEATURES STYLES - Progress, Favorites, Stats */
-/* ═══════════════════════════════════════════════════ */
 .lesson-progress-bar {
 height: 6px;
 background: rgba(99, 102, 241, 0.2);
@@ -245,7 +236,6 @@ transform: scale(1.1);
 .favorite-btn:hover {
 transform: scale(1.2);
 }
-/* Modal Styles */
 .modal-overlay {
 position: fixed;
 top: 0;
@@ -278,7 +268,6 @@ color: #f3f4f6;
 from { opacity: 0; transform: translateY(30px); }
 to { opacity: 1; transform: translateY(0); }
 }
-/* Certificate Styles */
 .certificate {
 background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
 border: 8px double #d97706;
@@ -302,7 +291,6 @@ box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
 border-color: #fbbf24;
 }
-/* Stats Card */
 .stat-card {
 background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 color: white;
@@ -315,7 +303,6 @@ transition: all 0.3s ease;
 transform: translateY(-5px);
 box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
 }
-/* Top Progress Bar */
 .top-progress-bar {
 height: 3px;
 background: rgba(255, 255, 255, 0.2);
@@ -329,14 +316,12 @@ height: 100%;
 background: linear-gradient(90deg, #10b981, #34d399);
 transition: width 0.5s ease;
 }
-/* Share Buttons */
 .share-btn {
 transition: all 0.3s ease;
 }
 .share-btn:hover {
 transform: translateY(-3px) scale(1.05);
 }
-/* Keyboard shortcut hint */
 .kbd {
 background: #e5e7eb;
 border: 1px solid #d1d5db;
@@ -352,7 +337,6 @@ background: #374151;
 border-color: #4b5563;
 color: #e5e7eb;
 }
-/* Badge for completed lessons */
 .completed-badge {
 background: linear-gradient(135deg, #10b981, #059669);
 color: white;
@@ -361,7 +345,6 @@ padding: 2px 8px;
 border-radius: 10px;
 font-weight: bold;
 }
-/* Notification Toast */
 .toast {
 position: fixed;
 bottom: 100px;
@@ -382,9 +365,6 @@ to { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body class="bg-gray-50 min-h-screen dark:bg-gray-900 dark:text-gray-100">
-<!-- ═══════════════════════════════════════════════════ -->
-<!-- LOADER -->
-<!-- ═══════════════════════════════════════════════════ -->
 <div id="page-loader">
 <div class="loader-spinner"></div>
 <div class="loader-text">
@@ -399,11 +379,7 @@ to { opacity: 1; transform: translate(-50%, 0); }
 <div class="loader-progress-bar"></div>
 </div>
 </div>
-<!-- ═══════════════════════════════════════════════════ -->
-<!-- MAIN CONTENT (يظهر بعد اختفاء الـ Loader) -->
-<!-- ═══════════════════════════════════════════════════ -->
 <div id="main-content">
-<!-- Top Bar -->
 <div class="gradient-primary text-white py-3 px-6 shadow-lg sticky top-0 z-50 relative">
 <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-3">
 <div class="flex items-center gap-3 cursor-pointer" onclick="showHome()">
@@ -419,21 +395,18 @@ class="w-full bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg py-
 <svg class="w-5 h-5 absolute right-3 top-2.5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
 </div>
 <div class="flex items-center gap-2 text-sm">
-<!-- ═══ NEW: زر الرجوع ═══ -->
 <button id="backBtn" onclick="goBack()" class="bg-white/20 hover:bg-white/30 px-3 py-2 rounded-lg transition font-medium hidden" title="رجوع (Esc)">
 <span class="flex items-center gap-1">
 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
 <span class="hidden sm:inline">رجوع</span>
 </span>
 </button>
-<!-- ═══ NEW: زر المفضلة ═══ -->
 <button onclick="showFavorites()" class="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition" title="المفضلة">
 <span class="flex items-center gap-1">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
 <span id="favCount" class="hidden sm:inline text-xs bg-red-500 rounded-full px-1.5 py-0.5">0</span>
 </span>
 </button>
-<!-- ═══ NEW: زر الإحصائيات ═══ -->
 <button onclick="showStats()" class="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition" title="إحصائياتي">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
 </button>
@@ -454,7 +427,6 @@ class="flex items-center gap-2 bg-white/20 hover:bg-white/30 px-3 py-2 rounded-l
 <input type="text" id="mobileSearchInput" placeholder="ابحث عن درس..."
 class="w-full bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg py-2 px-4 text-white placeholder-white/70 focus:outline-none focus:bg-white/30 transition text-sm">
 </div>
-<!-- ═══ NEW: شريط التقدم العام ═══ -->
 <div id="topProgressBar" class="top-progress-bar hidden">
 <div id="topProgressFill" class="top-progress-fill" style="width: 0%"></div>
 </div>
@@ -489,33 +461,23 @@ class="w-full bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg py-
 </div>
 </div>
 </footer>
-</div> <!-- نهاية main-content -->
-<!-- زر التثبيت العائم - تصميم محسّن -->
+</div>
 <div id="installButton" class="hidden fixed bottom-6 left-6 z-50">
 <button onclick="installApp()"
 class="group relative bg-gradient-to-br from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 transform hover:scale-110 hover:shadow-teal-500/50"
 title="تثبيت التطبيق">
-<!-- أيقونة التثبيت -->
 <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 transition-transform duration-300 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
 </svg>
-<!-- نبضة خفيفة لجذب الانتباه -->
 <span class="absolute inset-0 rounded-full bg-teal-400 opacity-75 animate-ping"></span>
-<!-- Tooltip عند التمرير -->
 <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1.5 bg-gray-900 text-white text-xs font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow-lg">
 📲 تثبيت التطبيق
 <span class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900"></span>
 </span>
 </button>
 </div>
-<!-- ═══════════════════════════════════════════════════ -->
-<!-- NEW: Modal Container -->
-<!-- ═══════════════════════════════════════════════════ -->
 <div id="modalContainer"></div>
 <script>
-// ═══════════════════════════════════════════════════
-// LOADER LOGIC
-// ═══════════════════════════════════════════════════
 window.addEventListener('load', () => {
 const loader = document.getElementById('page-loader');
 const mainContent = document.getElementById('main-content');
@@ -534,9 +496,6 @@ setTimeout(() => {
 this.style.display = 'none';
 }, 800);
 });
-// ═══════════════════════════════════════════════════
-// DARK MODE LOGIC
-// ═══════════════════════════════════════════════════
 const themeToggleBtn = document.getElementById('themeToggle');
 const sunIcon = document.getElementById('sunIcon');
 const moonIcon = document.getElementById('moonIcon');
@@ -561,9 +520,6 @@ isDarkMode = !isDarkMode;
 applyTheme(isDarkMode);
 localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
 });
-// ═══════════════════════════════════════════════════
-// SEARCH LOGIC
-// ═══════════════════════════════════════════════════
 const searchInputs = [document.getElementById('searchInput'), document.getElementById('mobileSearchInput')];
 function performSearch(query) {
 const term = query.toLowerCase().trim();
@@ -619,9 +575,6 @@ if(i !== e.target) i.value = e.target.value;
 performSearch(e.target.value);
 });
 });
-// ═══════════════════════════════════════════════════
-// NEW: PROGRESS TRACKING SYSTEM
-// ═══════════════════════════════════════════════════
 const ProgressManager = {
 KEY: '4u_progress',
 data: {},
@@ -691,14 +644,12 @@ if (this.isRead(key)) completed++;
 return totalLessons > 0 ? Math.round((completed / totalLessons) * 100) : 0;
 },
 updateUI() {
-// Update favorites count
 const favs = FavoritesManager.getAll();
 const favCountEl = document.getElementById('favCount');
 if (favCountEl) {
 favCountEl.textContent = favs.length;
 favCountEl.style.display = favs.length > 0 ? 'inline' : 'none';
 }
-// Update top progress bar
 const stats = this.getStats();
 const totalLessons = this.countTotalLessons();
 const percent = totalLessons > 0 ? Math.round((stats.totalRead / totalLessons) * 100) : 0;
@@ -725,9 +676,6 @@ if (unit.lessons) count += unit.lessons.length;
 return count;
 }
 };
-// ═══════════════════════════════════════════════════
-// NEW: FAVORITES MANAGER
-// ═══════════════════════════════════════════════════
 const FavoritesManager = {
 KEY: '4u_favorites',
 data: [],
@@ -763,9 +711,6 @@ this.save();
 ProgressManager.updateUI();
 }
 };
-// ═══════════════════════════════════════════════════
-// NEW: TOAST NOTIFICATION
-// ═══════════════════════════════════════════════════
 function showToast(message, duration = 2500) {
 const existing = document.querySelector('.toast');
 if (existing) existing.remove();
@@ -779,9 +724,6 @@ toast.style.transition = 'opacity 0.3s';
 setTimeout(() => toast.remove(), 300);
 }, duration);
 }
-// ═══════════════════════════════════════════════════
-// NEW: MODAL SYSTEM
-// ═══════════════════════════════════════════════════
 function openModal(content) {
 const container = document.getElementById('modalContainer');
 container.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()">${content}</div>`;
@@ -791,9 +733,6 @@ function closeModal() {
 document.getElementById('modalContainer').innerHTML = '';
 document.body.style.overflow = '';
 }
-// ═══════════════════════════════════════════════════
-// NEW: SHOW STATS MODAL
-// ═══════════════════════════════════════════════════
 function showStats() {
 const stats = ProgressManager.getStats();
 const totalLessons = ProgressManager.countTotalLessons();
@@ -849,9 +788,6 @@ ${stats.totalExams > 0 ? `
 `;
 openModal(content);
 }
-// ═══════════════════════════════════════════════════
-// NEW: SHOW CERTIFICATE
-// ═══════════════════════════════════════════════════
 function showCertificate() {
 const stats = ProgressManager.getStats();
 const totalLessons = ProgressManager.countTotalLessons();
@@ -911,9 +847,6 @@ ${cert.outerHTML}
 `);
 printWindow.document.close();
 }
-// ═══════════════════════════════════════════════════
-// NEW: SHOW FAVORITES MODAL
-// ═══════════════════════════════════════════════════
 function showFavorites() {
 const favs = FavoritesManager.getAll();
 let favsHTML = '';
@@ -959,9 +892,6 @@ function removeFavorite(key) {
 FavoritesManager.toggle(key, {});
 showFavorites();
 }
-// ═══════════════════════════════════════════════════
-// NEW: SHARE MODAL
-// ═══════════════════════════════════════════════════
 function showShareModal(lessonTitle, lessonUrl) {
 const url = lessonUrl || window.location.href;
 const text = `📚 ${lessonTitle}
@@ -1018,9 +948,6 @@ showToast('✅ تم نسخ الرابط');
 showToast('❌ فشل النسخ');
 });
 }
-// ═══════════════════════════════════════════════════
-// NEW: BACK NAVIGATION + KEYBOARD SHORTCUTS
-// ═══════════════════════════════════════════════════
 const navigationHistory = [];
 function pushNavigation(level, id) {
 navigationHistory.push({ level, id });
@@ -1054,9 +981,7 @@ default: showHome();
 showHome();
 }
 }
-// Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
-// Esc - Back or Close modal
 if (e.key === 'Escape') {
 const modal = document.querySelector('.modal-overlay');
 if (modal) {
@@ -1066,29 +991,23 @@ goBack();
 }
 return;
 }
-// Ctrl/Cmd + D - Toggle favorite
 if ((e.ctrlKey || e.metaKey) && e.key === 'd' && state.lesson) {
 e.preventDefault();
 toggleCurrentFavorite();
 return;
 }
-// Ctrl/Cmd + S - Share
 if ((e.ctrlKey || e.metaKey) && e.key === 's' && state.lesson) {
 e.preventDefault();
 const url = state.lesson.lessonUrl || window.location.href;
 showShareModal(state.lesson.title, url);
 return;
 }
-// Home - Go home
 if (e.key === 'Home' && !e.ctrlKey && !e.metaKey) {
 if (document.activeElement.tagName !== 'INPUT') {
 showHome();
 }
 }
 });
-// ═══════════════════════════════════════════════════
-// NEW: TOGGLE FAVORITE FOR CURRENT LESSON
-// ═══════════════════════════════════════════════════
 function toggleCurrentFavorite() {
 if (!state.lesson || !state.unit) return;
 const key = getLessonKey();
@@ -1098,7 +1017,6 @@ icon: state.lesson.icon,
 unitName: state.unit.name
 };
 FavoritesManager.toggle(key, info);
-// Update UI
 const btn = document.querySelector(`[data-fav-key="${key}"]`);
 if (btn) {
 const isFav = FavoritesManager.isFavorite(key);
@@ -1111,9 +1029,6 @@ if (!state.lesson || !state.unit) return null;
 const currKey = getCurriculumKey();
 return `${currKey}-U${state.unit.id}-L${state.lesson.id}`;
 }
-// ═══════════════════════════════════════════════════
-// DATABASE
-// ═══════════════════════════════════════════════════
 const DB = {
 terms: [
 { id: 1, name: 'الترم الأول', icon: '📘' },
@@ -2362,7 +2277,7 @@ sections: [
 }
 ]
 },
-'physics-10-bridge-3': {
+  'physics-10-bridge-3': {
 isEnglish: false,
 units: [
 {
@@ -3181,119 +3096,593 @@ sections: [
 }
 ]
 },
+  'physics-11-inspire-3': {
+isEnglish: true,
+units: [
+{
+id: 1,
+name: 'Unit 1: Momentum, Impulse & Collisions',
+icon: '💥',
+color: 'from-red-500 to-orange-600',
+description: 'Study of linear momentum, impulse, conservation of momentum, and types of collisions (elastic and inelastic).',
+lessons: [
+{
+id: 1,
+title: 'Part 1: Impulse and Momentum',
+icon: '💥',
+duration: '55 min',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-1.1/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-1.1-exam/',
+lessonTitle: '📖 Lesson Explanation',
+examTitle: '📝 Take the Quiz',
+content: {
+intro: 'Momentum is a physical quantity that describes the motion of objects, defined as the product of mass and velocity. Impulse is the change in momentum resulting from a force applied over a period of time.',
+sections: [
+{ title: '📋 Summary & Key Laws', type: 'bullets', content: [
+'Momentum (p): A vector quantity = mass × velocity',
+'Unit of momentum: kg·m/s or N·s',
+'Impulse (J): Force × time = change in momentum',
+'Unit of impulse: N·s or kg·m/s',
+'Momentum is a vector: has magnitude and direction (same as velocity)'
+]},
+{ title: 'Momentum Formula', type: 'formula', content: 'p = m × v' },
+{ title: 'Impulse-Momentum Theorem', type: 'formula', content: 'J = F × Δt = Δp = p₂ - p₁' },
+{ title: 'Alternative Impulse Formulas', type: 'formula', content: 'J = m·v₂ - m·v₁ = m(v₂ - v₁)' },
+{ title: 'Momentum vs Impulse Comparison', type: 'table', headers: ['Momentum (p)', 'Impulse (J)'], rows: [
+['p = m × v', 'J = F × Δt'],
+['Instantaneous state', 'Change over time period'],
+['Describes state of object', 'Describes effect of force'],
+['Unit: kg·m/s', 'Unit: N·s']
+]}
+]
+}
+},
+{
+id: 2,
+title: 'Part 2: Conservation of Momentum',
+icon: '⚖️',
+duration: '55 min',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-1.2/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-1.2-exam/',
+lessonTitle: '📖 Lesson Explanation',
+examTitle: '📝 Take the Quiz',
+content: {
+intro: 'The law of conservation of momentum states that the total momentum of a closed and isolated system remains constant before and after a collision, provided no external forces act on the system.',
+sections: [
+{ title: '📋 Conservation of Momentum Law', type: 'bullets', content: [
+'Closed system: no mass enters or leaves',
+'Isolated system: no net external forces',
+'Total momentum before collision = Total momentum after collision',
+'The law applies to each axis independently',
+'This law is fundamental in analyzing collisions and explosions'
+]},
+{ title: 'Conservation of Momentum (Two Bodies)', type: 'formula', content: 'm₁v₁ + m₂v₂ = m₁v₁\' + m₂v₂\'' },
+{ title: 'Explosion Case (Initial Rest)', type: 'formula', content: '0 = m₁v₁\' + m₂v₂\' → m₁v₁\' = -m₂v₂\'' },
+{ title: 'Sticking Together After Collision', type: 'formula', content: 'm₁v₁ + m₂v₂ = (m₁ + m₂)v\'' },
+{ title: 'Conservation Systems', type: 'table', headers: ['Type', 'Condition', 'Equation'], rows: [
+['Collision', 'Closed & isolated system', 'Σp before = Σp after'],
+['Explosion', 'Object splits into parts', '0 = m₁v₁ + m₂v₂'],
+['Sticking', 'Two objects stick together', 'Σmv = (Σm)v\'']
+]}
+]
+}
+},
+{
+id: 3,
+title: 'Part 3: Elastic and Inelastic Collisions',
+icon: '🎱',
+duration: '60 min',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-1.3/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-1.3-exam/',
+lessonTitle: ' Lesson Explanation',
+examTitle: ' Take the Quiz',
+content: {
+intro: 'Collisions are divided into two main types: elastic (conserves both momentum and kinetic energy) and inelastic (conserves only momentum with loss of some kinetic energy).',
+sections: [
+{ title: '📋 Types of Collisions', type: 'bullets', content: [
+'Perfectly elastic collision: conserves momentum AND kinetic energy',
+'Inelastic collision: conserves momentum only (loses kinetic energy)',
+'Perfectly inelastic collision: objects stick together',
+'Most real-world collisions are inelastic',
+'Collisions between molecules and subatomic particles are often elastic'
+]},
+{ title: 'Conservation of Kinetic Energy (Elastic Only)', type: 'formula', content: '½m₁v₁² + ½m₂v₂² = ½m₁v₁\'² + ½m₂v₂\'²' },
+{ title: 'Conservation of Momentum (All Collisions)', type: 'formula', content: 'm₁v₁ + m₂v₂ = m₁v₁\' + m₂v₂\'' },
+{ title: 'Sticking Velocity (Perfectly Inelastic)', type: 'formula', content: 'v\' = (m₁v₁ + m₂v₂) / (m₁ + m₂)' },
+{ title: 'Collision Types Comparison', type: 'table', headers: ['Elastic', 'Inelastic'], rows: [
+['Conserves momentum ✓', 'Conserves momentum ✓'],
+['Conserves KE ✓', 'Does NOT conserve KE ✗'],
+['No sticking', 'May stick together'],
+['Ideal (rare)', 'Realistic (common)']
+]}
+]
+}
+}
+]
+},
+{
+id: 2,
+name: 'Unit 2: Circular Motion',
+icon: '',
+color: 'from-blue-500 to-cyan-600',
+description: 'Study of angular displacement, velocity, acceleration, frequency, period, centripetal force and acceleration, and circular vs linear motion.',
+lessons: [
+{
+id: 4,
+title: 'Part 1: Angular Velocity, Acceleration & Frequency',
+icon: '🔄',
+duration: '60 min',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-2.1/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-2.1-exam/',
+lessonTitle: '📖 Lesson Explanation',
+examTitle: '📝 Take the Quiz',
+content: {
+intro: 'In circular motion, we use angular quantities to describe motion instead of linear quantities. These quantities are related to their linear counterparts through the radius of the path.',
+sections: [
+{ title: ' Angular Terms & Quantities', type: 'bullets', content: [
+'Angular displacement (θ): angle swept in radians',
+'Angular velocity (ω): rate of change of angle (rad/s)',
+'Angular acceleration (α): rate of change of angular velocity (rad/s²)',
+'Period (T): time for one complete revolution (s)',
+'Frequency (f): number of revolutions per second (Hz)'
+]},
+{ title: 'Angular Displacement', type: 'formula', content: 'θ = s / r (in radians)' },
+{ title: 'Angular Velocity', type: 'formula', content: 'ω = Δθ / Δt = 2π / T = 2πf' },
+{ title: 'Period-Frequency Relationship', type: 'formula', content: 'f = 1 / T and T = 1 / f' },
+{ title: 'Angular Acceleration', type: 'formula', content: 'α = Δω / Δt' },
+{ title: 'Linear-Angular Relationship', type: 'table', headers: ['Linear Quantity', 'Angular Quantity', 'Relationship'], rows: [
+['Displacement s', 'Angular displacement θ', 's = rθ'],
+['Velocity v', 'Angular velocity ω', 'v = rω'],
+['Acceleration a', 'Angular acceleration α', 'a = rα'],
+['Mass (kg)', 'Moment of inertia (kg·m²)', '-']
+]},
+{ title: 'Unit Conversions', type: 'bullets', content: [
+'1 revolution = 2π radians = 360°',
+'Speed in rpm: ω (rad/s) = rpm × 2π/60',
+'Frequency f = ω/2π = revolutions/second'
+]}
+]
+}
+},
+{
+id: 5,
+title: 'Part 2: Centripetal Force & Acceleration',
+icon: '⭕',
+duration: '60 min',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-2.2/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-2.2-exam/',
+lessonTitle: '📖 Lesson Explanation',
+examTitle: '📝 Take the Quiz',
+content: {
+intro: 'In uniform circular motion, the direction of velocity changes continuously, producing a centripetal acceleration directed toward the center, caused by a centripetal force.',
+sections: [
+{ title: '📋 Centripetal Acceleration & Force', type: 'bullets', content: [
+'Centripetal acceleration: always directed toward the center',
+'Cause: change in velocity direction (even if magnitude is constant)',
+'Centripetal force: net force toward the center',
+'Not a new force but resultant of existing forces',
+'In curves: friction or tension provides the centripetal force'
+]},
+{ title: 'Centripetal Acceleration', type: 'formula', content: 'a_c = v² / r = ω²r' },
+{ title: 'Centripetal Force', type: 'formula', content: 'F_c = mv² / r = mω²r' },
+{ title: 'Alternative Centripetal Force Formulas', type: 'formula', content: 'F_c = mvω = m(2π/T)²r' },
+{ title: 'Centripetal Force Applications', type: 'table', headers: ['Application', 'Source of Centripetal Force'], rows: [
+['Car on a curve', 'Friction force'],
+['Satellite', 'Gravitational force'],
+['Ball on a string', 'Tension in the string'],
+['Electron in atom', 'Coulomb electric force']
+]},
+{ title: 'Non-Uniform Circular Motion', type: 'bullets', content: [
+'Acceleration has two components: centripetal (a_c) and tangential (a_t)',
+'a_c = v²/r (change in direction)',
+'a_t = rα (change in magnitude)',
+'Total acceleration: a = √(a_c² + a_t²)'
+]}
+]
+}
+}
+]
+},
+{
+id: 3,
+name: 'Unit 3: Rotational Motion',
+icon: '🌀',
+color: 'from-purple-500 to-pink-600',
+description: 'Study of rotational kinetic energy, moment of inertia, rolling without slipping, rotational work, and angular momentum.',
+lessons: [
+{
+id: 6,
+title: 'Part 1: Rotational Kinetic Energy & Moment of Inertia',
+icon: '🌀',
+duration: '60 minutes',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-3.1/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-3.1-exam/',
+lessonTitle: '📖 Lesson Explanation',
+examTitle: '📝 Take the Quiz',
+content: {
+intro: 'When a rigid body rotates about an axis, it gains rotational kinetic energy that depends on the moment of inertia (the rotational analog of mass) and angular velocity.',
+sections: [
+{ title: ' Fundamental Concepts', type: 'bullets', content: [
+'Moment of inertia (I): resistance of body to change in rotational motion',
+'Depends on: mass of body and its distribution around axis of rotation',
+'Rotational kinetic energy: analog of linear kinetic energy',
+'Torque (τ): analog of force in rotational motion',
+'Rolling without slipping: combined rotational + translational motion'
+]},
+{ title: 'Moment of Inertia', type: 'formula', content: 'I = Σ mᵢrᵢ²' },
+{ title: 'Moment of Inertia for Common Shapes', type: 'table', headers: ['Shape', 'Moment of Inertia'], rows: [
+['Disk/Solid cylinder', 'I = ½MR²'],
+['Ring/Hollow tube', 'I = MR²'],
+['Solid sphere', 'I = (2/5)MR²'],
+['Rod (center)', 'I = (1/12)ML²'],
+['Rod (end)', 'I = (1/3)ML²']
+]},
+{ title: 'Rotational Kinetic Energy', type: 'formula', content: 'KE_rot = ½Iω²' },
+{ title: 'Torque', type: 'formula', content: 'τ = r × F × sin(θ) = Iα' },
+{ title: 'Rolling Without Slipping', type: 'bullets', content: [
+'Condition: v = rω (linear velocity = radius × angular velocity)',
+'Total KE = Linear KE + Rotational KE',
+'KE_total = ½mv² + ½Iω²',
+'For cylinder: KE = ½mv² + ¼mv² = ¾mv²'
+]}
+]
+}
+},
+{
+id: 7,
+title: 'Part 2: Rotational Work',
+icon: '⚡',
+duration: '60 minutes',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-3.2/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-3.2-exam/',
+lessonTitle: '📖 Lesson Explanation',
+examTitle: '📝 Take the Quiz',
+content: {
+intro: 'The concepts of work and energy extend to rotational motion, replacing linear quantities with their angular analogs.',
+sections: [
+{ title: '📋 Work and Energy in Rotation', type: 'bullets', content: [
+'Rotational work: torque × angular displacement',
+'Rotational power: torque × angular velocity',
+'Rotational work-energy theorem: W = ΔKE_rot',
+'These concepts are analogs of their counterparts in linear motion'
+]},
+{ title: 'Rotational Work', type: 'formula', content: 'W = τ × θ' },
+{ title: 'Rotational Power', type: 'formula', content: 'P = τ × ω' },
+{ title: 'Rotational Work-Energy Theorem', type: 'formula', content: 'W = ½Iω₂² - ½Iω₁²' },
+{ title: 'Comparison: Linear vs Rotational', type: 'table', headers: ['Linear', 'Rotational'], rows: [
+['F = ma', 'τ = Iα'],
+['W = Fd', 'W = τθ'],
+['P = Fv', 'P = τω'],
+['KE = ½mv²', 'KE = ½Iω²']
+]}
+]
+}
+},
+{
+id: 8,
+title: 'Part 3: Angular Momentum',
+icon: '🔄',
+duration: '65 minutes',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-3.3/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-phy-T3-3.3-exam/',
+lessonTitle: ' Lesson Explanation',
+examTitle: ' Take the Quiz',
+content: {
+intro: 'Angular momentum is the rotational analog of linear momentum in rotational motion, and obeys a similar conservation law when no external torques are present.',
+sections: [
+{ title: '📋 Definition of Angular Momentum', type: 'bullets', content: [
+'Angular momentum (L): a vector physical quantity describing rotational motion',
+'Depends on: moment of inertia (I) and angular velocity (ω)',
+'Its unit: kg·m²/s or J·s',
+'Analog of linear momentum (p = mv) in rotational motion',
+'Angular momentum is a conserved quantity in an isolated system'
+]},
+{ title: 'Angular Momentum Formula', type: 'formula', content: 'L = I × ω' },
+{ title: 'Relationship Between L and p', type: 'table', headers: ['Linear', 'Rotational'], rows: [
+['p = mv', 'L = Iω'],
+['F = Δp/Δt', 'τ = ΔL/Δt'],
+['W = Fd = ΔKE', 'W = τθ = ΔKE_rot'],
+['Conservation of p (when F_net = 0)', 'Conservation of L (when τ_net = 0)']
+]},
+{ title: 'Conservation of Angular Momentum Law', type: 'formula', content: 'I₁ω₁ = I₂ω₂ (when no external torque is present)' },
+{ title: '📋 Applications of Angular Momentum Conservation', type: 'bullets', content: [
+'Ice skater: pulls arms in to increase ω (because I decreases)',
+'Diver: tucks body to increase rotational speed',
+'Neutron star: contracts and spins at tremendous speed',
+'Bicycle wheel: hard to stop due to large L',
+'Helicopters: need tail rotor to prevent body rotation'
+]},
+{ title: 'Example 1: Ice Skater', type: 'text', content: 'A skater rotates with angular velocity 2 rad/s and moment of inertia 4 kg·m². If he pulls his arms in so his moment of inertia becomes 2 kg·m², what is his new angular velocity?' },
+{ title: 'Solution', type: 'bullets', content: [
+'Applying conservation law: I₁ω₁ = I₂ω₂',
+'4 × 2 = 2 × ω₂',
+'ω₂ = 8/2 = 4 rad/s',
+'Result: Angular velocity doubled when moment of inertia was halved'
+]},
+{ title: 'Example 2: Neutron Star', type: 'text', content: 'A star rotates with angular velocity 10⁻⁶ rad/s and radius 10⁶ m. If it contracts to become a neutron star with radius 10⁴ m, what is its new angular velocity? (Assume mass is constant)' },
+{ title: 'Solution', type: 'bullets', content: [
+'Moment of inertia for sphere: I = (2/5)MR²',
+'Applying conservation: I₁ω₁ = I₂ω₂',
+'(2/5)M(10⁶)² × 10⁻⁶ = (2/5)M(10⁴)² × ω₂',
+'10¹² × 10⁻⁶ = 10⁸ × ω₂',
+'ω₂ = 10⁶/10 = 10⁻² rad/s',
+'Result: Angular velocity increased 10,000 times!'
+]},
+{ title: ' Summary of Key Concepts', type: 'bullets', content: [
+'L = Iω (angular momentum)',
+'τ = ΔL/Δt (torque = rate of change of L)',
+'I₁ω₁ = I₂ω₂ (conservation law)',
+'When I decreases, ω increases (inversely)',
+'Conservation applies only when τ_net = 0'
+]}
+]
+}
+}
+]
+}
+]
+},
 'physics-11-bridge-3': {
 isEnglish: false,
 units: [
-{ id: 1, name: 'الوحدة الخامسة: الكهربية الساكنة', icon: '⚡', color: 'from-blue-500 to-cyan-600', description: 'دراسة الشحنات الكهربية، قانون كولوم، والمجال الكهربي', lessons: [
-{ id: 1, title: 'الدرس 1: الشحنة الكهربية وقانون كولوم', icon: '🔋', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Phy-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Phy-T3-1.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'الشحنة الكهربية خاصية أساسية للمادة تسبب القوى الكهرومغناطيسية.', sections: [{ title: 'أنواع الشحنات', type: 'bullets', content: ['موجبة (+) وسالبة (-)', 'الشحنات المتشابهة تتنافر، المختلفة تتجاذب'] }, { title: 'قانون كولوم', type: 'formula', content: 'F = k·|q₁·q₂| / r²' }, { title: 'ثابت كولوم', type: 'formula', content: 'k = 8.99 × 10⁹ N·m²/C²' }] } },
-{ id: 2, title: 'الدرس 2: المجال الكهربي', icon: '🌐', duration: '55 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Phy-T3-1.2/', examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Phy-T3-1.2-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'المجال الكهربي هو المنطقة المحيطة بالشحنة التي تؤثر فيها بقوة على الشحنات الأخرى.', sections: [{ title: 'تعريف المجال', type: 'formula', content: 'E⃗ = F⃗ / q₀' }, { title: 'المجال لشحنة نقطية', type: 'formula', content: 'E = k·|Q| / r²' }] } }
-] },
-{ id: 2, name: 'الوحدة السادسة: الدوائر الكهربية', icon: '🔌', color: 'from-purple-500 to-pink-600', description: 'قوانين كيرشوف، المقاومة، والطاقة الكهربية', lessons: [
-{ id: 1, title: 'الدرس 1: قانون أوم والمقاومة', icon: '⚡', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Phy-T3-2.1/', examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Phy-T3-2.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'العلاقة بين الجهد، التيار، والمقاومة في الدوائر الكهربية.', sections: [{ title: 'قانون أوم', type: 'formula', content: 'V = I·R' }, { title: 'المقاومة النوعية', type: 'formula', content: 'R = ρ·L / A' }] } }
-] }
-] },
+{
+id: 1,
+name: 'الوحدة الأولى: الزخم والدفع والتصادمات',
+icon: '💥',
+color: 'from-red-500 to-orange-600',
+description: 'دراسة الزخم الخطي، الدفع، قانون حفظ كمية الحركة، وأنواع التصادمات (المرنة وغير المرنة).',
+lessons: [
+{
+id: 1,
+title: 'الجزء الأول: الدفع والزخم',
+icon: '💥',
+duration: '55 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-1.1/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-1.1-exam/',
+lessonTitle: ' شرح الدرس',
+examTitle: ' ابدأ الاختبار',
+content: {
+intro: 'الزخم هو كمية فيزيائية تصف حركة الأجسام، وهو حاصل ضرب الكتلة في السرعة. أما الدفع فهو التغير في الزخم الناتج عن تأثير قوة خلال فترة زمنية.',
+sections: [
+{ title: '📋 الملخص والقوانين الأساسية', type: 'bullets', content: [
+'الزخم (Momentum): كمية متجهة = الكتلة × السرعة',
+'وحدة الزخم: kg·m/s أو N·s',
+'الدفع (Impulse): القوة × الزمن = التغير في الزخم',
+'وحدة الدفع: N·s أو kg·m/s',
+'الزخم كمية متجهة: له مقدار واتجاه (نفس اتجاه السرعة)'
+]},
+{ title: 'قانون الزخم', type: 'formula', content: 'p = m × v' },
+{ title: 'قانون الدفع-الزخم', type: 'formula', content: 'J = F × Δt = Δp = p₂ - p₁' },
+{ title: 'صيغ بديلة للدفع', type: 'formula', content: 'J = m·v₂ - m·v₁ = m(v₂ - v₁)' }
+]
+}
+},
+{
+id: 2,
+title: 'الجزء الثاني: حفظ كمية الحركة',
+icon: '⚖️',
+duration: '55 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-1.2/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-1.2-exam/',
+lessonTitle: '📖 شرح الدرس',
+examTitle: '📝 ابدأ الاختبار',
+content: {
+intro: 'ينص قانون حفظ كمية الحركة على أن الزخم الكلي لنظام مغلق ومعزول يبقى ثابتاً قبل وبعد التصادم.',
+sections: [
+{ title: '📋 قانون حفظ الزخم', type: 'bullets', content: [
+'النظام المغلق: لا توجد كتل تدخل أو تخرج',
+'النظام المعزول: لا توجد قوى خارجية محصلة',
+'مجموع الزخم قبل = مجموع الزخم بعد',
+'القانون ينطبق على كل محور على حدة'
+]},
+{ title: 'قانون حفظ الزخم (جسمين)', type: 'formula', content: 'm₁v₁ + m₂v₂ = m₁v₁\' + m₂v₂\'' },
+{ title: 'حالة الانفجار', type: 'formula', content: '0 = m₁v₁\' + m₂v₂\'' },
+{ title: 'حالة الالتصاق', type: 'formula', content: 'm₁v₁ + m₂v₂ = (m₁ + m₂)v\'' }
+]
+}
+},
+{
+id: 3,
+title: 'الجزء الثالث: التصادمات المرنة وغير المرنة',
+icon: '🎱',
+duration: '60 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-1.3/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-1.3-exam/',
+lessonTitle: '📖 شرح الدرس',
+examTitle: '📝 ابدأ الاختبار',
+content: {
+intro: 'تنقسم التصادمات إلى نوعين: المرنة (تحفظ الزخم والطاقة) وغير المرنة (تحفظ الزخم فقط).',
+sections: [
+{ title: '📋 أنواع التصادمات', type: 'bullets', content: [
+'التصادم المرن: يحفظ الزخم والطاقة الحركية',
+'التصادم غير المرن: يحفظ الزخم فقط',
+'التصادم غير المرن تماماً: الجسمان يلتصقان',
+'معظم التصادمات الواقعية غير مرنة'
+]},
+{ title: 'حفظ الطاقة (المرن فقط)', type: 'formula', content: '½m₁v₁² + ½m₂v₂² = ½m₁v₁\'² + ½m₂v₂\'²' },
+{ title: 'سرعة الالتصاق', type: 'formula', content: 'v\' = (m₁v₁ + m₂v₂) / (m₁ + m₂)' }
+]
+}
+}
+]
+},
+{
+id: 2,
+name: 'الوحدة الثانية: الحركة الدائرية',
+icon: '',
+color: 'from-blue-500 to-cyan-600',
+description: 'دراسة الإزاحة والسرعة والعجلة الزاوية، التردد والدور، والقوة المركزية.',
+lessons: [
+{
+id: 4,
+title: 'الجزء الأول: السرعة والعجلة الزاوية',
+icon: '🔄',
+duration: '60 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-2.1/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-2.1-exam/',
+lessonTitle: '📖 شرح الدرس',
+examTitle: '📝 ابدأ الاختبار',
+content: {
+intro: 'في الحركة الدائرية نستخدم كميات زاوية لوصف الحركة بدلاً من الكميات الخطية.',
+sections: [
+{ title: '📋 الكميات الزاوية', type: 'bullets', content: [
+'الإزاحة الزاوية (θ): بالراديان',
+'السرعة الزاوية (ω): rad/s',
+'العجلة الزاوية (α): rad/s²',
+'الدور (T): الزمن لدورة كاملة',
+'التردد (f): عدد الدورات/ثانية'
+]},
+{ title: 'العلاقات الأساسية', type: 'formula', content: 'ω = 2π/T = 2πf' },
+{ title: 'الخطي والزاوي', type: 'table', headers: ['خطي', 'زاوي', 'العلاقة'], rows: [
+['الإزاحة s', 'θ', 's = rθ'],
+['السرعة v', 'ω', 'v = rω'],
+['العجلة a', 'α', 'a = rα']
+]}
+]
+}
+},
+{
+id: 5,
+title: 'الجزء الثاني: القوة والعجلة المركزية',
+icon: '⭕',
+duration: '60 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-2.2/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-2.2-exam/',
+lessonTitle: '📖 شرح الدرس',
+examTitle: '📝 ابدأ الاختبار',
+content: {
+intro: 'في الحركة الدائرية المنتظمة، تتجه العجلة والقوة نحو المركز.',
+sections: [
+{ title: '📋 المفاهيم', type: 'bullets', content: [
+'العجلة المركزية: تتجه نحو المركز',
+'سببها: تغير اتجاه السرعة',
+'القوة المركزية: محصلة القوى نحو المركز',
+'ليست قوة جديدة بل محصلة'
+]},
+{ title: 'العجلة المركزية', type: 'formula', content: 'a_c = v²/r = ω²r' },
+{ title: 'القوة المركزية', type: 'formula', content: 'F_c = mv²/r = mω²r' }
+]
+}
+}
+]
+},
+{
+id: 3,
+name: 'الوحدة الثالثة: الدوران المحوري',
+icon: '🌀',
+color: 'from-purple-500 to-pink-600',
+description: 'دراسة الطاقة الدورانية، عزم القصور، التدحرج، الشغل الدوراني، وكمية الحركة الزاوية.',
+lessons: [
+{
+id: 6,
+title: 'الجزء الأول: الطاقة الدورانية وعزم القصور',
+icon: '🌀',
+duration: '60 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-3.1/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-3.1-exam/',
+lessonTitle: ' شرح الدرس',
+examTitle: ' ابدأ الاختبار',
+content: {
+intro: 'الجسم الدوار يكتسب طاقة حركية تعتمد على عزم القصور الذاتي والسرعة الزاوية.',
+sections: [
+{ title: '📋 المفاهيم', type: 'bullets', content: [
+'عزم القصور (I): مقاومة التغير في الحركة الدورانية',
+'يعتمد على الكتلة وتوزيعها',
+'التدحرج: حركة دورانية + انتقالية'
+]},
+{ title: 'عزم القصور الذاتي', type: 'formula', content: 'I = Σ mᵢr²' },
+{ title: 'أشكال شائعة', type: 'table', headers: ['الشكل', 'عزم القصور'], rows: [
+['قرص/أسطوانة', 'I = ½MR²'],
+['حلقة', 'I = MR²'],
+['كرة', 'I = (2/5)MR²'],
+['قضيب (منتصف)', 'I = (1/12)ML²']
+]},
+{ title: 'الطاقة الدورانية', type: 'formula', content: 'KE_rot = ½Iω²' },
+{ title: 'عزم القوة', type: 'formula', content: 'τ = r × F × sin(θ) = Iα' },
+{ title: 'التدحرج', type: 'bullets', content: [
+'الشرط: v = rω',
+'KE_total = ½mv² + ½Iω²'
+]}
+]
+}
+},
+{
+id: 7,
+title: 'الجزء الثاني: الشغل الدوراني',
+icon: '⚡',
+duration: '60 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-3.2/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-3.2-exam/',
+lessonTitle: '📖 شرح الدرس',
+examTitle: '📝 ابدأ الاختبار',
+content: {
+intro: 'يمتد مفهوم الشغل والطاقة إلى الحركة الدورانية.',
+sections: [
+{ title: ' الشغل والطاقة', type: 'bullets', content: [
+'الشغل الدوراني: عزم × إزاحة زاوية',
+'القدرة: عزم × سرعة زاوية',
+'مبرهنة الشغل-الطاقة: W = ΔKE_rot'
+]},
+{ title: 'الشغل', type: 'formula', content: 'W = τ × θ' },
+{ title: 'القدرة', type: 'formula', content: 'P = τ × ω' },
+{ title: 'المقارنة', type: 'table', headers: ['خطي', 'دوراني'], rows: [
+['F = ma', 'τ = Iα'],
+['W = Fd', 'W = τθ'],
+['P = Fv', 'P = τω']
+]}
+]
+}
+},
+{
+id: 8,
+title: 'الجزء الثالث: كمية الحركة الزاوية',
+icon: '',
+duration: '65 دقيقة',
+lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-3.3/',
+examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Ar-phy-T3-3.3-exam/',
+lessonTitle: '📖 شرح الدرس',
+examTitle: '📝 ابدأ الاختبار',
+content: {
+intro: 'كمية الحركة الزاوية نظير كمية الحركة الخطية في الدوران.',
+sections: [
+{ title: '📋 التعريف', type: 'bullets', content: [
+'L = Iω',
+'الوحدة: kg·m²/s',
+'كمية محفوظة في النظام المعزول'
+]},
+{ title: 'الصيغة', type: 'formula', content: 'L = I × ω' },
+{ title: 'المقارنة', type: 'table', headers: ['خطي', 'دوراني'], rows: [
+['p = mv', 'L = Iω'],
+['F = Δp/Δt', 'τ = ΔL/Δt'],
+['حفظ p', 'حفظ L']
+]},
+{ title: 'قانون الحفظ', type: 'formula', content: 'I₁ω₁ = I₂ω₂' },
+{ title: 'تطبيقات', type: 'bullets', content: [
+'متزلج يضم ذراعيه: I يقل → ω يزداد',
+'غواص يجمع جسمه',
+'نجم نيوتروني ينكمش',
+'عجلة دراجة يصعب إيقافها'
+]}
+]
+}
+}
+]
+}
+]
+},
+  }; // نهاية DB.curriculum
 
-'physics-11-inspire-3': {
-isEnglish: true,
-units: [
-{ id: 1, name: 'Unit 5: Electrostatics', icon: '⚡', color: 'from-blue-500 to-cyan-600', description: 'Study of electric charges, Coulomb\'s Law, and electric fields', lessons: [
-{ id: 1, title: 'Lesson 1: Electric Charge & Coulomb\'s Law', icon: '🔋', duration: '50 min', lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-Phy-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-Phy-T3-1.1-exam/', lessonTitle: '📖 Lesson Explanation', examTitle: '📝 Take the Quiz', content: { intro: 'Electric charge is a fundamental property of matter that causes electromagnetic forces.', sections: [{ title: 'Types of Charges', type: 'bullets', content: ['Positive (+) and Negative (-)', 'Like charges repel, opposite charges attract'] }, { title: "Coulomb's Law", type: 'formula', content: 'F = k·|q₁·q₂| / r²' }] } }
-] },
-{ id: 2, name: 'Unit 6: Electric Circuits', icon: '🔌', color: 'from-purple-500 to-pink-600', description: 'Kirchhoff\'s Laws, resistance, and electrical energy', lessons: [
-{ id: 1, title: 'Lesson 1: Ohm\'s Law & Resistance', icon: '⚡', duration: '50 min', lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-Phy-T3-2.1/', examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-Phy-T3-2.1-exam/', lessonTitle: '📖 Lesson Explanation', examTitle: '📝 Take the Quiz', content: { intro: 'The relationship between voltage, current, and resistance in electric circuits.', sections: [{ title: "Ohm's Law", type: 'formula', content: 'V = I·R' }] } }
-] }
-] },
-
-'physics-12-bridge-3': {
-isEnglish: false,
-units: [
-{ id: 1, name: 'الوحدة السابعة: المغناطيسية الحث الكهرومغناطيسي', icon: '🧲', color: 'from-green-500 to-teal-600', description: 'المجال المغناطيسي، قوة لورنتز، وقانون فاراداي', lessons: [
-{ id: 1, title: 'الدرس 1: المجال المغناطيسي وقوة لورنتز', icon: '🧲', duration: '55 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Phy-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Phy-T3-1.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'المجال المغناطيسي ينشأ حول الشحنات المتحركة، ويؤثر بقوة على الشحنات المتحركة داخله.', sections: [{ title: 'قوة لورنتز', type: 'formula', content: 'F = q·v·B·sin(θ)' }, { title: 'اتجاه القوة', type: 'bullets', content: ['يُحدد بقاعدة اليد اليمنى', 'عمودي على مستوى السرعة والمجال'] }] } }
-] },
-{ id: 2, name: 'الوحدة الثامنة: الفيزياء الحديثة', icon: '⚛️', color: 'from-yellow-500 to-orange-600', description: 'الذرة، التأثير الكهروضوئي، والنموذج الكمي', lessons: [
-{ id: 1, title: 'الدرس 1: التأثير الكهروضوئي', icon: '☀️', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Phy-T3-2.1/', examUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Phy-T3-2.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'انبعاث الإلكترونات من سطح المعدن عند سقوط ضوء بتردد مناسب عليه.', sections: [{ title: 'معادلة أينشتاين', type: 'formula', content: 'K_max = hf - φ' }, { title: 'التردد الحرج', type: 'formula', content: 'f₀ = φ/h' }] } }
-] }
-] },
-
-'physics-12-inspire-3': {
-isEnglish: true,
-units: [
-{ id: 1, name: 'Unit 7: Magnetism & Electromagnetic Induction', icon: '🧲', color: 'from-green-500 to-teal-600', description: 'Magnetic fields, Lorentz force, and Faraday\'s Law', lessons: [
-{ id: 1, title: 'Lesson 1: Magnetic Field & Lorentz Force', icon: '🧲', duration: '55 min', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Phy-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Phy-T3-1.1-exam/', lessonTitle: '📖 Lesson Explanation', examTitle: '📝 Take the Quiz', content: { intro: 'Magnetic fields are created by moving charges and exert force on other moving charges.', sections: [{ title: 'Lorentz Force', type: 'formula', content: 'F = q·v·B·sin(θ)' }] } }
-] },
-{ id: 2, name: 'Unit 8: Modern Physics', icon: '⚛️', color: 'from-yellow-500 to-orange-600', description: 'Atomic structure, photoelectric effect, and quantum model', lessons: [
-{ id: 1, title: 'Lesson 1: The Photoelectric Effect', icon: '☀️', duration: '50 min', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Phy-T3-2.1/', examUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Phy-T3-2.1-exam/', lessonTitle: '📖 Lesson Explanation', examTitle: '📝 Take the Quiz', content: { intro: 'Emission of electrons from a metal surface when light of sufficient frequency strikes it.', sections: [{ title: "Einstein's Equation", type: 'formula', content: 'K_max = hf - φ' }] } }
-] }
-] },
-
-'physics-12-general-3': {
-isEnglish: false,
-units: [
-{ id: 1, name: 'الوحدة السابعة: الكهرومغناطيسية', icon: '🧲', color: 'from-green-500 to-teal-600', description: 'المجالات المغناطيسية وتطبيقاتها في الحياة العملية', lessons: [
-{ id: 1, title: 'الدرس 1: المجال المغناطيسي', icon: '🧲', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/12Gen-Phy-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/12Gen-Phy-T3-1.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'دراسة خصائص المغناطيس والمجال المغناطيسي الناتج عن التيارات الكهربية.', sections: [{ title: 'قاعدة اليد اليمنى', type: 'bullets', content: ['تحديد اتجاه المجال حول السلك المستقيم', 'تحديد اتجاه المجال داخل الملف الحلقي'] }] } }
-] }
-] },
-
-'math-10-bridge-3': {
-isEnglish: false,
-units: [
-{ id: 1, name: 'الوحدة الخامسة: المعادلات التربيعية والدوال', icon: '📈', color: 'from-blue-500 to-indigo-600', description: 'حل المعادلات التربيعية، تحليل كثيرات الحدود، ورسم الدوال التربيعية', lessons: [
-{ id: 1, title: 'الدرس 1: حل المعادلات التربيعية', icon: '🔢', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/10Adv-Bri-Math-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/10Adv-Bri-Math-T3-1.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'المعادلة التربيعية على الصورة ax² + bx + c = 0 يمكن حلها بعدة طرق.', sections: [{ title: 'الصيغة التربيعية', type: 'formula', content: 'x = [-b ± √(b² - 4ac)] / 2a' }, { title: 'المميز (Discriminant)', type: 'formula', content: 'Δ = b² - 4ac' }, { title: 'تفسير المميز', type: 'bullets', content: ['Δ > 0: جذران حقيقيان مختلفان', 'Δ = 0: جذر حقيقي مكرر', 'Δ < 0: لا جذور حقيقية (مركبة)'] }] } },
-{ id: 2, title: 'الدرس 2: الدالة التربيعية ورسمها', icon: '📐', duration: '55 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/10Adv-Bri-Math-T3-1.2/', examUrl: 'https://hesham-afandi.github.io/10Adv-Bri-Math-T3-1.2-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'رسم الدالة التربيعية يعتمد على تحديد الرأس، محور التماثل، ونقاط التقاطع.', sections: [{ title: 'الصيغة القياسية', type: 'formula', content: 'f(x) = a(x - h)² + k' }, { title: 'إحداثيات الرأس', type: 'formula', content: '(h, k) = (-b/2a, f(-b/2a))' }, { title: 'محور التماثل', type: 'formula', content: 'x = -b/2a' }] } }
-] },
-{ id: 2, name: 'الوحدة السادسة: المتتابعات والمتسلسلات', icon: '🔢', color: 'from-purple-500 to-pink-600', description: 'المتتابعات الحسابية والهندسية، المجموع، والتطبيقات', lessons: [
-{ id: 1, title: 'الدرس 1: المتتابعات الحسابية والهندسية', icon: '📊', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/10Adv-Bri-Math-T3-2.1/', examUrl: 'https://hesham-afandi.github.io/10Adv-Bri-Math-T3-2.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'المتتابعات هي قوائم أرقام تتبع نمطاً محدداً.', sections: [{ title: 'الحد العام - حسابية', type: 'formula', content: 'aₙ = a₁ + (n-1)d' }, { title: 'الحد العام - هندسية', type: 'formula', content: 'aₙ = a₁ · rⁿ⁻¹' }] } }
-] }
-] },
-
-'math-11-bridge-3': {
-isEnglish: false,
-units: [
-{ id: 1, name: 'الوحدة الخامسة: الدوال المثلثية وتطبيقاتها', icon: '📐', color: 'from-blue-500 to-indigo-600', description: 'الدوال المثلثية، المعادلات المثلثية، وحل المثلثات', lessons: [
-{ id: 1, title: 'الدرس 1: الدوال المثلثية ورسومها', icon: '📈', duration: '55 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Math-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/11Adv-Bri-Math-T3-1.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'دراسة خصائص دوال الجيب وجيب التمام والظل ورسومها البيانية.', sections: [{ title: 'الصيغة العامة', type: 'formula', content: 'y = A·sin(B(x - C)) + D' }, { title: 'الخصائص', type: 'bullets', content: ['السعة: |A|', 'الزمن الدوري: 2π/|B|', 'الإزاحة الأفقية: C', 'الإزاحة الرأسية: D'] }] } }
-] }
-] },
-
-'math-11-inspire-3': {
-isEnglish: true,
-units: [
-{ id: 1, name: 'Unit 5: Trigonometric Functions & Applications', icon: '📐', color: 'from-blue-500 to-indigo-600', description: 'Trigonometric functions, equations, and solving triangles', lessons: [
-{ id: 1, title: 'Lesson 1: Trigonometric Functions & Graphs', icon: '📈', duration: '55 min', lessonUrl: 'https://hesham-afandi.github.io/11Adv-Ins-Math-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/11Adv-Ins-Math-T3-1.1-exam/', lessonTitle: '📖 Lesson Explanation', examTitle: '📝 Take the Quiz', content: { intro: 'Study of sine, cosine, and tangent functions and their graphs.', sections: [{ title: 'General Form', type: 'formula', content: 'y = A·sin(B(x - C)) + D' }, { title: 'Properties', type: 'bullets', content: ['Amplitude: |A|', 'Period: 2π/|B|', 'Phase Shift: C', 'Vertical Shift: D'] }] } }
-] }
-] },
-
-'math-12-bridge-3': {
-isEnglish: false,
-units: [
-{ id: 1, name: 'الوحدة الثالثة: التكامل وتطبيقاته', icon: '∫', color: 'from-green-500 to-teal-600', description: 'التكامل غير المحدد، التكامل المحدد، وحساب المساحات والأحجام', lessons: [
-{ id: 1, title: 'الدرس 1: التكامل غير المحدد', icon: '∫', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Math-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Math-T3-1.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'التكامل هو العملية العكسية للاشتقاق. يُستخدم لإيجاد الدالة الأصلية.', sections: [{ title: 'قاعدة القوة للتكامل', type: 'formula', content: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C' }, { title: 'التكاملات الأساسية', type: 'bullets', content: ['∫eˣ dx = eˣ + C', '∫(1/x) dx = ln|x| + C', '∫cos x dx = sin x + C'] }] } },
-{ id: 2, title: 'الدرس 2: التكامل المحدد وتطبيقاته', icon: '📏', duration: '55 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Math-T3-1.2/', examUrl: 'https://hesham-afandi.github.io/12Adv-Bri-Math-T3-1.2-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'التكامل المحدد يحسب القيمة الصافية تحت المنحنى بين حدين.', sections: [{ title: 'النظرية الأساسية للتفاضل والتكامل', type: 'formula', content: '∫ₐᵇ f(x) dx = F(b) - F(a)' }, { title: 'حساب المساحة', type: 'formula', content: 'A = ∫ₐᵇ |f(x) - g(x)| dx' }] } }
-] }
-] },
-
-'math-12-inspire-3': {
-isEnglish: true,
-units: [
-{ id: 1, name: 'Unit 3: Integration & Applications', icon: '∫', color: 'from-green-500 to-teal-600', description: 'Indefinite integrals, definite integrals, area, and volume calculations', lessons: [
-{ id: 1, title: 'Lesson 1: Indefinite Integrals', icon: '∫', duration: '50 min', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Math-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Math-T3-1.1-exam/', lessonTitle: '📖 Lesson Explanation', examTitle: '📝 Take the Quiz', content: { intro: 'Integration is the reverse process of differentiation. Used to find antiderivatives.', sections: [{ title: 'Power Rule for Integration', type: 'formula', content: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C' }, { title: 'Basic Integrals', type: 'bullets', content: ['∫eˣ dx = eˣ + C', '∫(1/x) dx = ln|x| + C', '∫cos x dx = sin x + C'] }] } },
-{ id: 2, title: 'Lesson 2: Definite Integrals & Applications', icon: '📏', duration: '55 min', lessonUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Math-T3-1.2/', examUrl: 'https://hesham-afandi.github.io/12Adv-Ins-Math-T3-1.2-exam/', lessonTitle: '📖 Lesson Explanation', examTitle: '📝 Take the Quiz', content: { intro: 'Definite integrals calculate the net area under a curve between two bounds.', sections: [{ title: 'Fundamental Theorem of Calculus', type: 'formula', content: '∫ₐᵇ f(x) dx = F(b) - F(a)' }, { title: 'Area Calculation', type: 'formula', content: 'A = ∫ₐᵇ |f(x) - g(x)| dx' }] } }
-] }
-] },
-
-'math-12-general-3': {
-isEnglish: false,
-units: [
-{ id: 1, name: 'الوحدة الثالثة: الاحتمالات والإحصاء', icon: '📊', color: 'from-orange-500 to-red-600', description: 'التوزيعات الاحتمالية، التوزيع الطبيعي، واختبار الفرضيات', lessons: [
-{ id: 1, title: 'الدرس 1: التوزيع الطبيعي', icon: '📉', duration: '50 دقيقة', lessonUrl: 'https://hesham-afandi.github.io/12Gen-Math-T3-1.1/', examUrl: 'https://hesham-afandi.github.io/12Gen-Math-T3-1.1-exam/', lessonTitle: '📖 شرح الدرس', examTitle: '📝 ابدأ الاختبار', content: { intro: 'التوزيع الطبيعي هو أهم توزيع احتمالي في الإحصاء، يصف الكثير من الظواهر الطبيعية.', sections: [{ title: 'دالة الكثافة', type: 'formula', content: 'f(x) = (1/σ√2π) e^(-(x-μ)²/2σ²)' }, { title: 'القاعدة 68-95-99.7', type: 'bullets', content: ['68% من البيانات ضمن μ ± 1σ', '95% من البيانات ضمن μ ± 2σ', '99.7% من البيانات ضمن μ ± 3σ'] }] } }
-] }
-] }
-}; 
+// ═══════════════════════════════════════════════════
+// STATE & RENDERING LOGIC
+// ═══════════════════════════════════════════════════
 let state = { term: null, stream: null, program: null, grade: null, subject: null, unit: null, lesson: null };
+
 function showHome() {
 state.term = null; state.stream = null; state.program = null; state.grade = null;
 state.subject = null; state.unit = null; state.lesson = null;
 updateBreadcrumbs(); renderTerms(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function renderTerms() {
 document.getElementById('app').innerHTML = `
 <div class="gradient-primary rounded-3xl p-8 md:p-12 text-white mb-8 fade-in">
@@ -3404,7 +3793,7 @@ document.getElementById('app').innerHTML = `
 <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl p-8 text-white mb-8 fade-in">
 <h1 class="text-3xl font-bold mb-2">${state.grade.icon} ${state.grade.name}</h1>
 <p class="opacity-90">${state.term.name} • ${state.stream.name}${programInfo}</p>
-${isEnglish ? '<div class="mt-3 inline-block bg-blue-500 text-white text-sm px-3 py-1 rounded-full">🇬🇧 Content in English</div>' : ''}
+${isEnglish ? '<div class="mt-3 inline-block bg-blue-500 text-white text-sm px-3 py-1 rounded-full">🇧 Content in English</div>' : ''}
 </div>
 <h2 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white">📖 اختر المادة</h2>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -3442,7 +3831,7 @@ document.getElementById('app').innerHTML = `
 <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-3xl p-8 text-white mb-8 fade-in">
 <h1 class="text-3xl md:text-4xl font-bold mb-2">${state.subject.icon} ${state.subject.name}</h1>
 <p class="opacity-90">${state.term.name} • ${state.stream.name}${programInfo} • ${state.grade.name}</p>
-${isEnglish ? '<div class="mt-3 inline-block bg-blue-500 text-white text-sm px-3 py-1 rounded-full">🇬🇧 Content in English</div>' : ''}
+${isEnglish ? '<div class="mt-3 inline-block bg-blue-500 text-white text-sm px-3 py-1 rounded-full">🇬 Content in English</div>' : ''}
 </div>
 <h2 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white">📚 اختر الوحدة</h2>
 <div class="space-y-4">
@@ -3566,9 +3955,9 @@ document.getElementById('app').innerHTML = `
 <span class="text-6xl">${state.lesson.icon}</span>
 <div>
 <div class="flex items-center gap-2 flex-wrap"><h1 class="text-3xl md:text-4xl font-bold mb-2">${state.lesson.title}</h1>${isRead ? '<span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">✓ مقروء</span>' : ''}${isExamDone ? '<span class="bg-amber-500 text-white text-xs px-2 py-1 rounded-full">🏆 مكتمل</span>' : ''}</div>
-<p class="opacity-90">⏱️ ${state.lesson.duration} • ${state.subject.name}${programInfo}</p>
+<p class="opacity-90">️ ${state.lesson.duration} • ${state.subject.name}${programInfo}</p>
 ${timeSpent > 0 ? `<p class="opacity-90 text-xs mt-1">⏱️ الوقت المستغرق: ${minutes} دقيقة</p>` : ''}
-${isEnglish ? '<div class="mt-2 inline-block bg-blue-400 text-white text-xs px-2 py-1 rounded-full">🇬🇧 English Content</div>' : ''}
+${isEnglish ? '<div class="mt-2 inline-block bg-blue-400 text-white text-xs px-2 py-1 rounded-full">🇧 English Content</div>' : ''}
 </div>
 </div>
 </div>
@@ -3590,7 +3979,7 @@ ${sectionsHTML}
 </button>
 <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">${isEnglish ? 'Opens in new tab' : 'سيفتح في نافذة جديدة'}</p>
 <button onclick="showShareModal('${state.lesson.title.replace(/'/g,"\\'")}','${shareUrl}')" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-3 rounded-xl font-bold transition transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
-<span class="text-xl">📤</span><span>${isEnglish ? 'Share Lesson' : 'مشاركة الدرس'}</span>
+<span class="text-xl"></span><span>${isEnglish ? 'Share Lesson' : 'مشاركة الدرس'}</span>
 </button>
 <div class="bg-amber-50 dark:bg-amber-900/20 border-2 border-amber-200 dark:border-amber-800 rounded-2xl p-4">
 <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-2 flex items-center gap-2"><span>💡</span> ${isEnglish ? 'Tip' : 'نصيحة'}</h4>
@@ -3655,3 +4044,4 @@ deferredPrompt = null;
 </script>
 </body>
 </html>
+  
