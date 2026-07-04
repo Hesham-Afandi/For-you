@@ -8179,8 +8179,13 @@ ${isFav ? '❤️' : '🤍'}
 `;
 }
 function toggleFavoriteFromList(key, title, icon, unitName) {
-FavoritesManager.toggle(key, { title, icon, unitName });
-renderLessons();
+    FavoritesManager.toggle(key, { 
+        key: key,  // أضف هذا السطر
+        title: title, 
+        icon: icon, 
+        unitName: unitName 
+    });
+    renderLessons();
 }
 function renderLessonDetails() {
 const c = state.lesson.content;
