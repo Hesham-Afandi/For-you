@@ -6338,23 +6338,32 @@ window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function selectTerm(id) {
-state.term = DB.terms.find(t => t.id === id);
-state.stream = null; state.program = null; state.grade = null; state.subject = null;
-state.unit = null; state.lesson = null;
-updateBreadcrumbs();
-renderStreams();
-window.scrollTo({ top: 0, behavior: 'smooth' });
+  state.term = DB.terms.find(t => t.id === id);
+  state.stream = null; state.program = null; state.grade = null; state.subject = null;
+  state.unit = null; state.lesson = null;
+  updateBreadcrumbs();
+  renderStreams();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ⬇️ أضف الدالة هنا ⬇️
+function selectStream(id) {
+  state.stream = DB.streams.find(s => s.id === id);
+  state.program = null; state.grade = null; state.subject = null;
+  state.unit = null; state.lesson = null;
+  updateBreadcrumbs();
+  if (state.stream.id === 'advanced') { renderPrograms(); } else { renderGrades(); }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function selectProgram(id) {
-state.program = DB.programs.find(p => p.id === id);
-state.grade = null; state.subject = null;
-state.unit = null; state.lesson = null;
-updateBreadcrumbs();
-renderGrades();
-window.scrollTo({ top: 0, behavior: 'smooth' });
+  state.program = DB.programs.find(p => p.id === id);
+  state.grade = null; state.subject = null;
+  state.unit = null; state.lesson = null;
+  updateBreadcrumbs();
+  renderGrades();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 function selectGrade(id) {
 state.grade = DB.grades.find(g => g.id === id);
 state.subject = null;
