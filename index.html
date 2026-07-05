@@ -7331,12 +7331,6 @@ function getCurriculumKey() {
     console.log("الوصول للمفتاح المطلوب:", key);
     return key;
 }
-    
-    // الترتيب الصحيح للمفتاح: المادة - الصف - المسار/البرنامج - الترم
-    const key = `${state.subject.id}-${state.grade.id}-${streamPart}-${state.term.id}`;
-    console.log("الوصول للمفتاح المطلوب:", key);
-    return key;
-}
 function getSubjectKey(subjectId) {
 const key = state.stream.id === 'advanced' ? (state.program ? state.program.id : 'advanced') : 'general';
 return `${subjectId}-${state.grade.id}-${key}-${state.term.id}`;
